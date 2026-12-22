@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Респаун — обсуждения игр</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ПиксельХаб — обсуждения игр</title>
 <style>
 :root{color-scheme:light dark;--bg:#eef0f7;--card:#ffffffb8;--fg:#14151a;--mut:#676b78;--a:#3267ff;--line:#8883}
 @media(prefers-color-scheme:dark){:root{--bg:#0d0f17;--card:#22253499;--fg:#f3f4f8;--mut:#9a9fb0;--a:#6c93ff}}
@@ -17,7 +17,7 @@ small{color:var(--mut)}.tag{font-size:12px;border-radius:20px;padding:2px 8px;ma
 <main id="app">Загрузка…</main><nav id="nav"></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-const URL_='ВСТАВЬТЕ_PROJECT_URL', KEY='ВСТАВЬТЕ_ANON_KEY';
+const URL_='https://iavpxytmwtzvwamasqjv.supabase.co', KEY='sb_publishable_bV6PGnRyPy-EngeTR4ZNHg_CPDr11dY';
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let db,me,view='feed',sub='complaint',filter='all',open=null,count=0;
 const staff=()=>me&&!me.banned&&me.role!='user', adm=()=>me?.role=='admin';
@@ -38,7 +38,7 @@ async function render(){
  if(view=='feed'){
   const P=await q(db.from('posts').select('*,profiles!posts_author_fkey(nick,role),likes(user_id),comments(*,profiles!comments_author_fkey(nick,role))').eq('status','approved').order('created_at',{ascending:false}).limit(100));
   const B=me?(await q(db.from('bookmarks').select())).map(b=>b.post_id):[];
-  h='<h1>Респаун</h1>'+btn('f','all','Все',filter=='all'?'':'s')+btn('f','bm','Закладки',filter=='bm'?'':'s')+(P.filter(p=>filter=='all'||B.includes(p.id)).map(p=>`<div class="card"><h3>${esc(p.title)}</h3><small>${who(p.profiles)}</small><p>${esc(p.body)}</p>${btn('like',p.id,'♥ '+p.likes.length,p.likes.some(l=>l.user_id==me?.id)?'red':'s')}${btn('bm',p.id,B.includes(p.id)?'★ В закладках':'☆ В закладки','s')}${btn('open',p.id,'Ответы '+p.comments.length,'s')}${staff()?btn('del','posts:'+p.id,'Удалить','s'):''}${open==p.id?p.comments.sort((a,b)=>a.id-b.id).map(c=>`<p>${who(c.profiles)}<br>${esc(c.text)} ${staff()?btn('del','comments:'+c.id,'✕','s'):''}</p>`).join('')+`<input id="cm" placeholder="Ваш ответ">${btn('cm',p.id,'Ответить')}`:''}</div>`).join('')||'<p>Здесь пока пусто.</p>')
+  h='<h1>ПиксельХаб</h1>'+btn('f','all','Все',filter=='all'?'':'s')+btn('f','bm','Закладки',filter=='bm'?'':'s')+(P.filter(p=>filter=='all'||B.includes(p.id)).map(p=>`<div class="card"><h3>${esc(p.title)}</h3><small>${who(p.profiles)}</small><p>${esc(p.body)}</p>${btn('like',p.id,'♥ '+p.likes.length,p.likes.some(l=>l.user_id==me?.id)?'red':'s')}${btn('bm',p.id,B.includes(p.id)?'★ В закладках':'☆ В закладки','s')}${btn('open',p.id,'Ответы '+p.comments.length,'s')}${staff()?btn('del','posts:'+p.id,'Удалить','s'):''}${open==p.id?p.comments.sort((a,b)=>a.id-b.id).map(c=>`<p>${who(c.profiles)}<br>${esc(c.text)} ${staff()?btn('del','comments:'+c.id,'✕','s'):''}</p>`).join('')+`<input id="cm" placeholder="Ваш ответ">${btn('cm',p.id,'Ответить')}`:''}</div>`).join('')||'<p>Здесь пока пусто.</p>')
  }else if(view=='chat'){
   h=`<h1>Общий чат</h1><div class="card" id="msgs"></div>${me?`<input id="msg" maxlength="500" placeholder="Сообщение">${btn('send','','Отправить')}`:login}`;
  }else if(!me)h=login;
